@@ -7,6 +7,7 @@ import { HourlyForecast } from "@/components/HourlyForecast";
 import { SearchBar } from "@/components/SearchBar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { UnitToggle } from "@/components/UnitToggle";
+import { WeatherBackground } from "@/components/WeatherBackground";
 import {
   InlineWarningBanner,
   WeatherEmptyCard,
@@ -310,9 +311,14 @@ export function WeatherDashboard() {
 
   return (
     <div
-      className={`min-h-screen w-full bg-gradient-to-br ${theme.pageGradient} text-slate-900 dark:text-slate-100 transition-colors duration-700`}
+      className={`relative min-h-screen w-full bg-gradient-to-br ${theme.pageGradient} text-slate-900 dark:text-slate-100 transition-colors duration-700`}
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <WeatherBackground
+        weatherCode={weather?.current.weatherCode}
+        isDay={weather?.current.isDay ?? true}
+        isReady={Boolean(weather)}
+      />
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <header className="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>

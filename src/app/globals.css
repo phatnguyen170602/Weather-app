@@ -32,3 +32,141 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
+@keyframes weather-rain-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(10deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--drop-opacity, 0.45);
+  }
+  90% {
+    opacity: var(--drop-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(-28px, 114vh, 0) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes weather-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 18px), 52vh, 0);
+  }
+  88% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 18px) * -0.5), 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes weather-cloud-drift {
+  0% {
+    transform: translate3d(-28vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(118vw, 0, 0);
+  }
+}
+
+@keyframes weather-fog-drift {
+  0%,
+  100% {
+    transform: translate3d(-5%, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(5%, 0, 0) scale(1.04);
+    opacity: 0.72;
+  }
+}
+
+@keyframes weather-sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes weather-sun-rays {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes weather-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+.weather-anim-rain {
+  animation: weather-rain-fall var(--duration, 1.1s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.weather-anim-snow {
+  animation: weather-snow-fall var(--duration, 7s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.weather-anim-cloud {
+  animation: weather-cloud-drift var(--duration, 46s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+.weather-anim-fog {
+  animation: weather-fog-drift var(--duration, 16s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.weather-anim-sun-pulse {
+  animation: weather-sun-pulse 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.weather-anim-sun-rays {
+  animation: weather-sun-rays 54s linear infinite;
+  will-change: transform;
+}
+
+.weather-anim-star {
+  animation: weather-star-twinkle var(--duration, 4s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-anim-rain,
+  .weather-anim-snow,
+  .weather-anim-cloud,
+  .weather-anim-fog,
+  .weather-anim-sun-pulse,
+  .weather-anim-sun-rays,
+  .weather-anim-star {
+    animation: none !important;
+  }
+}
