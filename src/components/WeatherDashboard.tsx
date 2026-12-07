@@ -16,6 +16,7 @@ import {
 } from "@/components/WeatherStates";
 import { useTemperatureUnit } from "@/hooks/useTemperatureUnit";
 import { useThemeMode } from "@/hooks/useThemeMode";
+import { useFavorites } from "@/hooks/useFavorites";
 import {
   AUTO_REFRESH_INTERVAL_MS,
   DEFAULT_LOCATION,
@@ -84,6 +85,7 @@ export function WeatherDashboard() {
   const [blockingError, setBlockingError] = useState<string | null>(null);
   const [warningMessage, setWarningMessage] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState<number>(0);
+  const [favorites, toggleFavorite, isFavorite] = useFavorites();
 
   const activeLocationRef = useRef<LocationSuggestion>(DEFAULT_LOCATION);
   const weatherRef = useRef<WeatherData | null>(null);
@@ -391,6 +393,8 @@ export function WeatherDashboard() {
           <SearchBar
             selectedLocationId={activeLocation.id}
             onSelectLocation={(loc) => void loadWeather(loc, { fresh: false })}
+            favorites={favorites}
+            onSelectFavorite={(loc) => void loadWeather(loc, { fresh: false })}
           />
         </header>
 
@@ -422,7 +426,12 @@ export function WeatherDashboard() {
             />
           ) : (
             <>
-              <CurrentWeatherCard weather={weather} unit={unit} />
+              <CurrentWeatherCard
+                weather={weather}
+                unit={unit}
+                isFavorite={isFavorite(activeLocation)}
+                onToggleFavorite={toggleFavorite}
+              />
               <HourlyForecast hourly={weather.hourly} unit={unit} />
               <DailyForecast daily={weather.daily} unit={unit} />
             </>

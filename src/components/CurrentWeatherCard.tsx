@@ -9,16 +9,20 @@ import {
   getUvLevelInfo,
 } from "@/lib/formatters";
 import { getWeatherCodeInfo, getWeatherTheme } from "@/lib/weather-codes";
-import type { TemperatureUnit, WeatherData } from "@/types/weather";
+import type { LocationSuggestion, TemperatureUnit, WeatherData } from "@/types/weather";
 
 interface CurrentWeatherCardProps {
   weather: WeatherData;
   unit: TemperatureUnit;
+  isFavorite: boolean;
+  onToggleFavorite: (location: LocationSuggestion) => void;
 }
 
 export function CurrentWeatherCard({
   weather,
   unit,
+  isFavorite,
+  onToggleFavorite,
 }: CurrentWeatherCardProps) {
   const { location, current, daily } = weather;
   const condition = getWeatherCodeInfo(current.weatherCode, current.isDay);
@@ -49,6 +53,23 @@ export function CurrentWeatherCard({
               >
                 {location.name}
               </h1>
+              <button
+                type="button"
+                onClick={() => onToggleFavorite(location)}
+                aria-pressed={isFavorite}
+                aria-label={
+                  isFavorite
+                    ? `Bỏ ${location.name} khỏi địa điểm yêu thích`
+                    : `Lưu ${location.name} vào địa điểm yêu thích`
+                }
+                className={`rounded-full p-2 text-lg transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
+                  isFavorite
+                    ? "text-amber-500 dark:text-amber-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.6)] hover:bg-amber-50 dark:hover:bg-amber-900/20"
+                    : "text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10"
+                }`}
+              >
+                <span aria-hidden="true">{isFavorite ? "★" : "☆"}</span>
+              </button>
               <span
                 className={`inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-medium ${theme.accentBadge}`}
               >

@@ -65,4 +65,5 @@ export const STORAGE_KEYS = {
   unit: "weather-app:temperature-unit",
   lastLocation: "weather-app:last-location",
   theme: "weather-app:theme-mode",
+  favorites: "weather-app:favorites",
 } as const;

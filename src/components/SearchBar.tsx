@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { POPULAR_LOCATIONS } from "@/lib/constants";
 import { searchLocations, WeatherClientError } from "@/lib/weather-api";
 import type { LocationSuggestion } from "@/types/weather";
 
 interface SearchBarProps {
   selectedLocationId?: string;
   onSelectLocation: (location: LocationSuggestion) => void;
+  favorites: LocationSuggestion[];
+  onSelectFavorite: (location: LocationSuggestion) => void;
 }
 
 export function SearchBar({
   selectedLocationId,
   onSelectLocation,
+  favorites,
+  onSelectFavorite,
 }: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<LocationSuggestion[]>([]);
@@ -295,30 +298,38 @@ export function SearchBar({
       </div>
 
       <div
-        aria-label="Thành phố phổ biến"
+        aria-label="Địa điểm yêu thích"
         className="flex flex-wrap items-center gap-1.5"
       >
-        <span className="mr-1 text-xs font-medium text-slate-600 dark:text-slate-300">
-          Gợi ý nhanh:
-        </span>
-        {POPULAR_LOCATIONS.map((city) => {
-          const isCurrent = selectedLocationId === city.id;
-          return (
-            <button
-              key={city.id}
-              type="button"
-              onClick={() => handleChoose(city)}
-              aria-pressed={isCurrent}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:focus-visible:outline-sky-300 ${
-                isCurrent
-                  ? "border-sky-500/50 bg-sky-500/15 text-sky-900 dark:border-sky-300/60 dark:bg-sky-400/25 dark:text-white"
-                  : "border-slate-200/80 bg-white/70 text-slate-700 hover:bg-white hover:text-slate-950 dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 dark:hover:text-white"
-              }`}
-            >
-              {city.name}
-            </button>
-          );
-        })}
+        {favorites.length === 0 ? (
+          <p className="mr-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+            Chưa có địa điểm yêu thích — nhấn ☆ để lưu thành phố này
+          </p>
+        ) : (
+          <>
+            <span className="mr-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+              Địa điểm yêu thích:
+            </span>
+            {favorites.map((city) => {
+              const isCurrent = selectedLocationId === city.id;
+              return (
+                <button
+                  key={city.id}
+                  type="button"
+                  onClick={() => onSelectFavorite(city)}
+                  aria-pressed={isCurrent}
+                  className={`rounded-full border px-3 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:focus-visible:outline-sky-300 ${
+                    isCurrent
+                      ? "border-sky-500/50 bg-sky-500/15 text-sky-900 dark:border-sky-300/60 dark:bg-sky-400/25 dark:text-white"
+                      : "border-slate-200/80 bg-white/70 text-slate-700 hover:bg-white hover:text-slate-950 dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 dark:hover:text-white"
+                  }`}
+                >
+                  {city.name}
+                </button>
+              );
+            })}
+          </>
+        )}
       </div>
     </div>
   );
