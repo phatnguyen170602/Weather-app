@@ -1,3 +1,5 @@
+import dns from "node:dns";
+import net from "node:net";
 import type {
   DailyForecastItem,
   HourlyForecastItem,
@@ -5,6 +7,11 @@ import type {
   WeatherData,
   WeatherErrorCode,
 } from "@/types/weather";
+
+// Prefer IPv4 and disable Happy Eyeballs autoSelectFamily so Node fetch does not
+// stall on dual-stack hosts (e.g. geocoding-api.open-meteo.com) when IPv6 times out.
+dns.setDefaultResultOrder("ipv4first");
+net.setDefaultAutoSelectFamily(false);
 
 const DEFAULT_FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const DEFAULT_GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
