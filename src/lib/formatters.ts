@@ -46,7 +46,8 @@ export function getUvLevelInfo(uv: number | null | undefined): UvLevelInfo {
     return {
       valueText: "--",
       label: "Không có dữ liệu",
-      badgeClass: "bg-slate-500/20 text-slate-200 border-slate-400/30",
+      badgeClass:
+        "bg-slate-200/80 text-slate-700 border-slate-300 dark:bg-slate-500/20 dark:text-slate-200 dark:border-slate-400/30",
     };
   }
 
@@ -57,34 +58,39 @@ export function getUvLevelInfo(uv: number | null | undefined): UvLevelInfo {
     return {
       valueText,
       label: "Thấp",
-      badgeClass: "bg-emerald-500/20 text-emerald-200 border-emerald-400/30",
+      badgeClass:
+        "bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-400/30",
     };
   }
   if (uv < 6) {
     return {
       valueText,
       label: "Trung bình",
-      badgeClass: "bg-amber-500/20 text-amber-200 border-amber-400/30",
+      badgeClass:
+        "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-400/30",
     };
   }
   if (uv < 8) {
     return {
       valueText,
       label: "Cao",
-      badgeClass: "bg-orange-500/20 text-orange-200 border-orange-400/30",
+      badgeClass:
+        "bg-orange-100 text-orange-800 border-orange-300 dark:bg-orange-500/20 dark:text-orange-200 dark:border-orange-400/30",
     };
   }
   if (uv < 11) {
     return {
       valueText,
       label: "Rất cao",
-      badgeClass: "bg-rose-500/20 text-rose-200 border-rose-400/30",
+      badgeClass:
+        "bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-500/20 dark:text-rose-200 dark:border-rose-400/30",
     };
   }
   return {
     valueText,
     label: "Cực đại",
-    badgeClass: "bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/30",
+    badgeClass:
+      "bg-fuchsia-100 text-fuchsia-800 border-fuchsia-300 dark:bg-fuchsia-500/20 dark:text-fuchsia-200 dark:border-fuchsia-400/30",
   };
 }
 

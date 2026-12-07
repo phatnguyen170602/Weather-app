@@ -23,12 +23,12 @@ export function HourlyForecast({ hourly, unit }: HourlyForecastProps) {
   return (
     <section
       aria-labelledby="hourly-forecast-heading"
-      className="rounded-3xl border border-white/15 bg-slate-900/55 p-5 sm:p-6 shadow-xl backdrop-blur-xl"
+      className="rounded-3xl border border-slate-200/80 bg-white/75 p-5 sm:p-6 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/55 dark:shadow-xl"
     >
       <div className="mb-4 flex items-center justify-between gap-4">
         <h2
           id="hourly-forecast-heading"
-          className="text-base font-semibold text-white sm:text-lg"
+          className="text-base font-semibold text-slate-900 dark:text-white sm:text-lg"
         >
           Dự báo theo giờ (24 giờ tới)
         </h2>
@@ -39,7 +39,7 @@ export function HourlyForecast({ hourly, unit }: HourlyForecastProps) {
               type="button"
               onClick={() => scrollByAmount("left")}
               aria-label="Cuộn dự báo theo giờ sang trái"
-              className="rounded-xl border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              className="rounded-xl border border-slate-200/80 bg-white/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-white hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 dark:hover:text-white dark:focus-visible:outline-sky-300"
             >
               ←
             </button>
@@ -47,7 +47,7 @@ export function HourlyForecast({ hourly, unit }: HourlyForecastProps) {
               type="button"
               onClick={() => scrollByAmount("right")}
               aria-label="Cuộn dự báo theo giờ sang phải"
-              className="rounded-xl border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              className="rounded-xl border border-slate-200/80 bg-white/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-white hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 dark:hover:text-white dark:focus-visible:outline-sky-300"
             >
               →
             </button>
@@ -56,7 +56,7 @@ export function HourlyForecast({ hourly, unit }: HourlyForecastProps) {
       </div>
 
       {hourly.length === 0 ? (
-        <p className="rounded-2xl border border-white/10 bg-white/5 px-4 py-6 text-center text-sm text-slate-300">
+        <p className="rounded-2xl border border-slate-200/80 bg-white/60 px-4 py-6 text-center text-sm text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
           Chưa có dữ liệu dự báo theo giờ cho địa điểm này.
         </p>
       ) : (
@@ -64,7 +64,7 @@ export function HourlyForecast({ hourly, unit }: HourlyForecastProps) {
           ref={scrollRef}
           tabIndex={0}
           aria-label="Danh sách dự báo thời tiết theo giờ"
-          className="flex gap-3 overflow-x-auto pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+          className="flex gap-3 overflow-x-auto pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 dark:focus-visible:outline-sky-300"
         >
           {hourly.map((item, idx) => {
             const label = idx === 0 ? "Bây giờ" : formatLocalClockTime(item.time);
@@ -80,11 +80,11 @@ export function HourlyForecast({ hourly, unit }: HourlyForecastProps) {
                 key={item.time}
                 className={`flex min-w-[84px] shrink-0 flex-col items-center justify-between gap-2.5 rounded-2xl border px-3 py-3.5 text-center transition ${
                   idx === 0
-                    ? "border-sky-300/45 bg-sky-400/20"
-                    : "border-white/10 bg-white/10"
+                    ? "border-sky-400/60 bg-sky-100/90 dark:border-sky-300/45 dark:bg-sky-400/20"
+                    : "border-slate-200/80 bg-white/70 dark:border-white/10 dark:bg-white/10"
                 }`}
               >
-                <span className="text-xs font-semibold text-slate-200">
+                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                   {label}
                 </span>
 
@@ -98,7 +98,7 @@ export function HourlyForecast({ hourly, unit }: HourlyForecastProps) {
                     className="h-9 w-9"
                   />
                   {rainChance ? (
-                    <span className="text-[11px] font-medium text-sky-200">
+                    <span className="text-[11px] font-medium text-sky-700 dark:text-sky-200">
                       Mưa {rainChance}
                     </span>
                   ) : (
@@ -108,7 +108,7 @@ export function HourlyForecast({ hourly, unit }: HourlyForecastProps) {
                   )}
                 </div>
 
-                <span className="text-base font-bold text-white">
+                <span className="text-base font-bold text-slate-900 dark:text-white">
                   {formatTemperature(item.temperatureC, unit, false)}
                 </span>
               </div>

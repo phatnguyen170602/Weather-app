@@ -1,5 +1,7 @@
 export type TemperatureUnit = "C" | "F";
 
+export type ThemeMode = "dark" | "light";
+
 export type WeatherConditionGroup =
   | "clear-day"
   | "clear-night"

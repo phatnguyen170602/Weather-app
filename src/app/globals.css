@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  --background: #f0f9ff;
+  --foreground: #0f172a;
+}
+
+.dark {
   --background: #020617;
   --foreground: #f1f5f9;
 }
@@ -13,6 +20,10 @@
 }
 
 html {
+  color-scheme: light;
+}
+
+html.dark {
   color-scheme: dark;
 }
 

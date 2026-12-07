@@ -32,7 +32,7 @@ export function CurrentWeatherCard({
   return (
     <section
       aria-labelledby="current-weather-heading"
-      className="relative overflow-hidden rounded-3xl border border-white/15 bg-slate-900/55 p-6 sm:p-8 shadow-xl backdrop-blur-xl"
+      className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/75 p-6 sm:p-8 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/55 dark:shadow-xl"
     >
       <div
         aria-hidden="true"
@@ -45,7 +45,7 @@ export function CurrentWeatherCard({
             <div className="flex flex-wrap items-center gap-2.5">
               <h1
                 id="current-weather-heading"
-                className="text-2xl font-bold tracking-tight text-white sm:text-3xl"
+                className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl"
               >
                 {location.name}
               </h1>
@@ -56,7 +56,7 @@ export function CurrentWeatherCard({
               </span>
             </div>
 
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
               {subtitleParts.length > 0 ? `${subtitleParts.join(", ")} • ` : ""}
               Giờ địa phương: {observedClock}
               {weather.timezoneAbbreviation
@@ -72,10 +72,10 @@ export function CurrentWeatherCard({
               className="h-20 w-20 shrink-0 sm:h-24 sm:w-24"
             />
             <div>
-              <p className="text-5xl font-bold tracking-tight text-white sm:text-7xl">
+              <p className="text-5xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-7xl">
                 {formatTemperature(current.temperatureC, unit)}
               </p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-200">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-700 dark:text-slate-200">
                 {today && (
                   <span>
                     Cao: {formatTemperature(today.tempMaxC, unit)} • Thấp:{" "}
@@ -83,7 +83,7 @@ export function CurrentWeatherCard({
                   </span>
                 )}
                 {today?.sunrise && today?.sunset && (
-                  <span className="text-slate-300">
+                  <span className="text-slate-600 dark:text-slate-300">
                     Bình minh {formatLocalClockTime(today.sunrise)} • Hoàng hôn{" "}
                     {formatLocalClockTime(today.sunset)}
                   </span>
@@ -94,39 +94,39 @@ export function CurrentWeatherCard({
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[46%] lg:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-300">
+          <div className="rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-white/10 dark:bg-white/10">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">
               Cảm giác như
             </p>
-            <p className="mt-2 text-2xl font-semibold text-white">
+            <p className="mt-2 text-2xl font-semibold text-slate-900 dark:text-white">
               {formatTemperature(current.apparentTemperatureC, unit)}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-300">
+          <div className="rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-white/10 dark:bg-white/10">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">
               Độ ẩm
             </p>
-            <p className="mt-2 text-2xl font-semibold text-white">
+            <p className="mt-2 text-2xl font-semibold text-slate-900 dark:text-white">
               {formatHumidity(current.humidity)}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-300">
+          <div className="rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-white/10 dark:bg-white/10">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">
               Tốc độ gió
             </p>
-            <p className="mt-2 text-2xl font-semibold text-white">
+            <p className="mt-2 text-2xl font-semibold text-slate-900 dark:text-white">
               {formatWindSpeed(current.windSpeedKmh)}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-300">
+          <div className="rounded-2xl border border-slate-200/80 bg-white/70 p-4 dark:border-white/10 dark:bg-white/10">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">
               Chỉ số UV
             </p>
             <div className="mt-2 flex flex-wrap items-baseline gap-2">
-              <span className="text-2xl font-semibold text-white">
+              <span className="text-2xl font-semibold text-slate-900 dark:text-white">
                 {uvInfo.valueText}
               </span>
               <span

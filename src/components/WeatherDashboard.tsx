@@ -5,6 +5,7 @@ import { CurrentWeatherCard } from "@/components/CurrentWeatherCard";
 import { DailyForecast } from "@/components/DailyForecast";
 import { HourlyForecast } from "@/components/HourlyForecast";
 import { SearchBar } from "@/components/SearchBar";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { UnitToggle } from "@/components/UnitToggle";
 import {
   InlineWarningBanner,
@@ -13,6 +14,7 @@ import {
   WeatherSkeleton,
 } from "@/components/WeatherStates";
 import { useTemperatureUnit } from "@/hooks/useTemperatureUnit";
+import { useThemeMode } from "@/hooks/useThemeMode";
 import {
   AUTO_REFRESH_INTERVAL_MS,
   DEFAULT_LOCATION,
@@ -71,6 +73,7 @@ function saveLocation(location: LocationSuggestion): void {
 
 export function WeatherDashboard() {
   const [unit, setUnit] = useTemperatureUnit();
+  const [themeMode, setThemeMode] = useThemeMode();
   const [activeLocation, setActiveLocation] =
     useState<LocationSuggestion>(DEFAULT_LOCATION);
   const [weather, setWeather] = useState<WeatherData | null>(null);
@@ -307,16 +310,16 @@ export function WeatherDashboard() {
 
   return (
     <div
-      className={`min-h-screen w-full bg-gradient-to-br ${theme.pageGradient} text-slate-100 transition-colors duration-700`}
+      className={`min-h-screen w-full bg-gradient-to-br ${theme.pageGradient} text-slate-900 dark:text-slate-100 transition-colors duration-700`}
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <header className="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-sky-300">
+              <p className="text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-300">
                 Dự báo thời tiết gần thời gian thực
               </p>
-              <p className="mt-0.5 text-xs text-slate-300" aria-live="polite">
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300" aria-live="polite">
                 {weather
                   ? `Cập nhật lúc ${updatedExact}${
                       updatedRelative ? ` (${updatedRelative})` : ""
@@ -325,13 +328,13 @@ export function WeatherDashboard() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
               <button
                 type="button"
                 onClick={handleUseCurrentLocation}
                 disabled={isLocating}
                 aria-label="Dùng vị trí hiện tại của tôi"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-slate-900/60 px-3.5 py-2 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200/80 bg-white/75 px-3 py-2 text-sm font-medium text-slate-800 shadow-sm backdrop-blur-md transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-white/20 dark:bg-slate-900/60 dark:text-white dark:hover:bg-white/15 dark:focus-visible:outline-sky-300"
               >
                 <svg
                   aria-hidden="true"
@@ -339,7 +342,7 @@ export function WeatherDashboard() {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
-                  className={`h-4 w-4 ${isLocating ? "animate-pulse text-sky-300" : "text-sky-300"}`}
+                  className={`h-4 w-4 ${isLocating ? "animate-pulse text-sky-600 dark:text-sky-300" : "text-sky-600 dark:text-sky-300"}`}
                 >
                   <circle cx="12" cy="12" r="3" />
                   <path d="M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
@@ -353,7 +356,7 @@ export function WeatherDashboard() {
                 onClick={handleManualRefresh}
                 disabled={isRefreshing || isInitialLoading}
                 aria-label="Làm mới dữ liệu thời tiết"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-slate-900/60 px-3.5 py-2 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200/80 bg-white/75 px-3 py-2 text-sm font-medium text-slate-800 shadow-sm backdrop-blur-md transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-white/20 dark:bg-slate-900/60 dark:text-white dark:hover:bg-white/15 dark:focus-visible:outline-sky-300"
               >
                 <svg
                   aria-hidden="true"
@@ -361,7 +364,7 @@ export function WeatherDashboard() {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
-                  className={`h-4 w-4 ${isRefreshing ? "animate-spin text-sky-300" : "text-slate-200"}`}
+                  className={`h-4 w-4 ${isRefreshing ? "animate-spin text-sky-600 dark:text-sky-300" : "text-slate-600 dark:text-slate-200"}`}
                 >
                   <path
                     d="M21 12a9 9 0 1 1-2.64-6.36"
@@ -372,7 +375,10 @@ export function WeatherDashboard() {
                 <span>{isRefreshing ? "Đang làm mới..." : "Làm mới"}</span>
               </button>
 
-              <UnitToggle unit={unit} onChange={setUnit} />
+              <div className="flex shrink-0 items-center gap-2">
+                <UnitToggle unit={unit} onChange={setUnit} />
+                <ThemeToggle theme={themeMode} onChange={setThemeMode} />
+              </div>
             </div>
           </div>
 
@@ -417,13 +423,13 @@ export function WeatherDashboard() {
           )}
         </main>
 
-        <footer className="border-t border-white/10 pt-4 text-center text-xs text-slate-400">
+        <footer className="border-t border-slate-200/80 pt-4 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
           Dữ liệu thời tiết &amp; địa điểm được cung cấp bởi{" "}
           <a
             href="https://open-meteo.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-200 underline decoration-white/30 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+            className="text-slate-700 underline decoration-slate-400/50 underline-offset-4 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-slate-200 dark:decoration-white/30 dark:hover:text-white dark:focus-visible:outline-sky-300"
           >
             Open-Meteo
           </a>{" "}
@@ -432,7 +438,7 @@ export function WeatherDashboard() {
             href="https://www.openstreetmap.org/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-200 underline decoration-white/30 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+            className="text-slate-700 underline decoration-slate-400/50 underline-offset-4 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-slate-200 dark:decoration-white/30 dark:hover:text-white dark:focus-visible:outline-sky-300"
           >
             OpenStreetMap
           </a>

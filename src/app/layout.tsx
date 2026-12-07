@@ -20,13 +20,19 @@ export const metadata: Metadata = {
     "Ứng dụng thời tiết hiện đại hiển thị dữ liệu gần thời gian thực, dự báo theo giờ, 7 ngày và chỉ số UV từ Open-Meteo.",
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("weather-app:theme-mode");var isDark=t==="dark"||(t!=="light"&&!window.matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.classList.toggle("dark",isDark);document.documentElement.style.colorScheme=isDark?"dark":"light";}catch(e){document.documentElement.classList.add("dark");}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${beVietnamPro.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${beVietnamPro.variable} ${jetBrainsMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full bg-slate-950 font-sans text-slate-100">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-full bg-sky-50 font-sans text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         {children}
       </body>
     </html>

@@ -162,7 +162,7 @@ export function WeatherIcon({
       viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`drop-shadow-[0_2px_4px_rgba(15,23,42,0.16)] dark:drop-shadow-none ${className}`}
     >
       {renderGroupIcon(group, isDay)}
     </svg>

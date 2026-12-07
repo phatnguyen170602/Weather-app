@@ -64,4 +64,5 @@ export const MIN_AUTO_REFRESH_GAP_MS = 60 * 1000;
 export const STORAGE_KEYS = {
   unit: "weather-app:temperature-unit",
   lastLocation: "weather-app:last-location",
+  theme: "weather-app:theme-mode",
 } as const;

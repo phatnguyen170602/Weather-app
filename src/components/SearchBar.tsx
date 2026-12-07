@@ -151,7 +151,7 @@ export function SearchBar({
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            className="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-300"
+            className="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400 dark:text-slate-300"
           >
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" strokeLinecap="round" />
@@ -190,7 +190,7 @@ export function SearchBar({
             aria-activedescendant={activeDescendantId}
             aria-label="Tìm kiếm thành phố"
             autoComplete="off"
-            className="w-full rounded-2xl border border-white/20 bg-slate-900/65 py-3 pl-10 pr-20 text-sm text-white placeholder:text-slate-400 backdrop-blur-md transition focus:border-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-300/40"
+            className="w-full rounded-2xl border border-slate-200/80 bg-white/80 py-3 pl-10 pr-20 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm backdrop-blur-md transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30 dark:border-white/20 dark:bg-slate-900/65 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-sky-300 dark:focus:ring-sky-300/40"
           />
 
           <div className="absolute right-3 flex items-center gap-1.5">
@@ -198,7 +198,7 @@ export function SearchBar({
               <span
                 role="status"
                 aria-label="Đang tìm kiếm"
-                className="h-4 w-4 animate-spin rounded-full border-2 border-slate-400 border-t-white"
+                className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700 dark:border-slate-400 dark:border-t-white"
               />
             )}
             {query.length > 0 && (
@@ -213,7 +213,7 @@ export function SearchBar({
                   inputRef.current?.focus();
                 }}
                 aria-label="Xóa từ khóa tìm kiếm"
-                className="rounded-lg px-2 py-1 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+                className="rounded-lg px-2 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-900/5 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:outline-sky-300"
               >
                 Xóa
               </button>
@@ -226,19 +226,27 @@ export function SearchBar({
             id={listboxId}
             role="listbox"
             aria-label="Gợi ý địa điểm"
-            className="absolute z-30 mt-2 max-h-80 w-full overflow-y-auto rounded-2xl border border-white/20 bg-slate-900/95 p-1.5 shadow-2xl backdrop-blur-xl"
+            className="absolute z-30 mt-2 max-h-80 w-full overflow-y-auto rounded-2xl border border-slate-200/90 bg-white/95 p-1.5 shadow-xl backdrop-blur-xl dark:border-white/20 dark:bg-slate-900/95 dark:shadow-2xl"
           >
             {searchError && (
-              <div className="px-3.5 py-3 text-sm text-rose-200">
+              <div className="px-3.5 py-3 text-sm text-rose-700 dark:text-rose-200">
                 {searchError}
               </div>
             )}
 
             {!searchError &&
+              (isSearching || !hasSearched) &&
+              suggestions.length === 0 && (
+                <div className="px-3.5 py-3 text-sm text-slate-600 dark:text-slate-300">
+                  Đang tìm kiếm địa điểm...
+                </div>
+              )}
+
+            {!searchError &&
               !isSearching &&
               hasSearched &&
               suggestions.length === 0 && (
-                <div className="px-3.5 py-4 text-center text-sm text-slate-300">
+                <div className="px-3.5 py-4 text-center text-sm text-slate-600 dark:text-slate-300">
                   Không tìm thấy địa điểm nào khớp với &ldquo;{query.trim()}
                   &rdquo;. Hãy thử tên thành phố khác (không dấu hoặc tiếng Anh).
                 </div>
@@ -262,21 +270,21 @@ export function SearchBar({
                     onClick={() => handleChoose(item)}
                     className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition ${
                       isHighlighted
-                        ? "bg-sky-400/20 text-white"
-                        : "text-slate-100 hover:bg-white/10"
+                        ? "bg-sky-500/15 text-slate-950 dark:bg-sky-400/20 dark:text-white"
+                        : "text-slate-800 hover:bg-slate-900/5 dark:text-slate-100 dark:hover:bg-white/10"
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-white">
+                      <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
                         {item.name}
                       </p>
                       {region && (
-                        <p className="truncate text-xs text-slate-300">
+                        <p className="truncate text-xs text-slate-500 dark:text-slate-300">
                           {region}
                         </p>
                       )}
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] text-slate-400">
+                    <span className="shrink-0 font-mono text-[11px] text-slate-400 dark:text-slate-400">
                       {item.latitude.toFixed(2)}°, {item.longitude.toFixed(2)}°
                     </span>
                   </button>
@@ -290,7 +298,7 @@ export function SearchBar({
         aria-label="Thành phố phổ biến"
         className="flex flex-wrap items-center gap-1.5"
       >
-        <span className="mr-1 text-xs font-medium text-slate-300">
+        <span className="mr-1 text-xs font-medium text-slate-600 dark:text-slate-300">
           Gợi ý nhanh:
         </span>
         {POPULAR_LOCATIONS.map((city) => {
@@ -301,10 +309,10 @@ export function SearchBar({
               type="button"
               onClick={() => handleChoose(city)}
               aria-pressed={isCurrent}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 ${
+              className={`rounded-full border px-3 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:focus-visible:outline-sky-300 ${
                 isCurrent
-                  ? "border-sky-300/60 bg-sky-400/25 text-white"
-                  : "border-white/15 bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white"
+                  ? "border-sky-500/50 bg-sky-500/15 text-sky-900 dark:border-sky-300/60 dark:bg-sky-400/25 dark:text-white"
+                  : "border-slate-200/80 bg-white/70 text-slate-700 hover:bg-white hover:text-slate-950 dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 dark:hover:text-white"
               }`}
             >
               {city.name}
