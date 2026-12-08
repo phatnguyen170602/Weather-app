@@ -11,6 +11,7 @@
 - **Cập nhật & kiểm soát tần suất gọi API**: Hiển thị thời điểm cập nhật gần nhất, nút **Làm mới** thủ công và tự động làm mới mỗi 10 phút khi tab đang hiển thị.
 - **Đổi đơn vị °C / °F**: Chuyển đổi tức thì không cần gọi lại API và lưu lựa chọn vào `localStorage`.
 - **Giao diện thích ứng theo thời tiết**: Màu nền chuyển nhẹ theo điều kiện ngày/đêm, nắng, mây, mưa, dông, tuyết; đảm bảo độ tương phản cao và nhãn truy cập (`aria-*`).
+- **Bản đồ thời tiết**: Xem vị trí thành phố trên bản đồ OpenStreetMap, phóng to/thu nhỏ, kéo bản đồ, chọn nhanh thành phố yêu thích. Bản đồ hiển thị các điểm có dữ liệu thời tiết thực tế từ Open-Meteo; không có lớp mưa/mây/nhiệt độ raster vì Open-Meteo chỉ cung cấp dữ liệu theo điểm.
 
 ## Công nghệ sử dụng
 
@@ -19,6 +20,8 @@
 - [Tailwind CSS](https://tailwindcss.com/)
 - [Open-Meteo Weather & Geocoding API](https://open-meteo.com/) (miễn phí, không cần API key)
 - [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org/) (reverse geocoding khi dùng vị trí hiện tại, chạy phía server)
+- [Leaflet](https://leafletjs.com/) + [react-leaflet](https://react-leaflet.js.org/) (bản đồ OpenStreetMap, BSD-2-Clause)
+- [OpenStreetMap](https://openstreetmap.org/) (ô Mosaic bản đồ, ODbL)
 
 ## Cấu trúc dự án
 
@@ -42,6 +45,7 @@ weather-app/
 │   │   ├── UnitToggle.tsx               # Nút chuyển đổi °C / °F
 │   │   ├── WeatherDashboard.tsx         # Điều phối trạng thái, định vị & tự động làm mới
 │   │   ├── WeatherIcon.tsx              # Bộ biểu tượng thời tiết SVG
+│   │   ├── WeatherMap.tsx               # Bản đồ thời tiết OpenStreetMap
 │   │   └── WeatherStates.tsx            # Trạng thái đang tải, lỗi, dữ liệu trống & cảnh báo
 │   ├── hooks/
 │   │   └── useTemperatureUnit.ts        # Hook lưu đơn vị nhiệt độ với localStorage

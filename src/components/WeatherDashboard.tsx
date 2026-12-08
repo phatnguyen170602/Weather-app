@@ -7,7 +7,13 @@ import { HourlyForecast } from "@/components/HourlyForecast";
 import { SearchBar } from "@/components/SearchBar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { UnitToggle } from "@/components/UnitToggle";
+import dynamic from "next/dynamic";
 import { WeatherBackground } from "@/components/WeatherBackground";
+
+const WeatherMap = dynamic(
+  () => import("@/components/WeatherMap").then((mod) => mod.WeatherMap),
+  { ssr: false, loading: () => null }
+);
 import {
   InlineWarningBanner,
   WeatherEmptyCard,
@@ -86,6 +92,8 @@ export function WeatherDashboard() {
   const [warningMessage, setWarningMessage] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState<number>(0);
   const [favorites, toggleFavorite, isFavorite] = useFavorites();
+  const [mapLoading, setMapLoading] = useState(false);
+  const [mapError, setMapError] = useState<string | null>(null);
 
   const activeLocationRef = useRef<LocationSuggestion>(DEFAULT_LOCATION);
   const weatherRef = useRef<WeatherData | null>(null);
@@ -434,6 +442,12 @@ export function WeatherDashboard() {
               />
               <HourlyForecast hourly={weather.hourly} unit={unit} />
               <DailyForecast daily={weather.daily} unit={unit} />
+              <WeatherMap
+                weather={weather}
+                unit={unit}
+                isLoading={mapLoading}
+                error={mapError}
+              />
             </>
           )}
         </main>

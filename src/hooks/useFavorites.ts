@@ -38,6 +38,10 @@ function parseFavorites(raw: string | null): LocationSuggestion[] {
 }
 
 function subscribe(callback: () => void): () => void {
+  // SSR: window chưa được định nghĩa
+  if (typeof window === "undefined") {
+    return () => {};
+  }
   const handler = () => callback();
   window.addEventListener("storage", handler);
   window.addEventListener(FAVORITES_EVENT, handler);
@@ -51,6 +55,8 @@ let lastRaw: string | null = null;
 let lastSnapshot: LocationSuggestion[] = [];
 
 function getSnapshot(): LocationSuggestion[] {
+  // SSR: window chưa được định nghĩa, trả về mảng rỗng
+  if (typeof window === "undefined") return [];
   try {
     const raw = window.localStorage.getItem(STORAGE_KEYS.favorites);
     // Trả về cùng tham chiếu mảng nếu dữ liệu không đổi, tránh infinite loop trong React 19
@@ -82,6 +88,8 @@ export function useFavorites(): [
 
   const toggleFavorite = useCallback(
     (location: LocationSuggestion) => {
+      // SSR: window chưa được định nghĩa
+      if (typeof window === "undefined") return;
       try {
         const exists = favorites.some((fav) => locationsEqual(fav, location));
         let next: LocationSuggestion[];
