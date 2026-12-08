@@ -5,8 +5,10 @@
 ## Tính năng nổi bật
 
 - **Thời tiết hiện tại**: Nhiệt độ, nhiệt độ cảm giác như, trạng thái thời tiết kèm biểu tượng SVG, độ ẩm, tốc độ gió, chỉ số UV kèm mức cảnh báo, thời gian bình minh/hoàng hôn.
-- **Dự báo theo giờ & 7 ngày**: Thẻ dự báo 24 giờ tới cuộn ngang tiện lợi và danh sách dự báo 7 ngày kèm thanh dải nhiệt độ trực quan và xác suất mưa.
-- **Tìm kiếm thành phố thông minh**: Gợi ý kết quả theo từ khóa (hỗ trợ bàn phím `↑`, `↓`, `Enter`, `Escape`), gợi ý nhanh các thành phố phổ biến và xử lý rõ ràng khi không tìm thấy địa điểm.
+- **Hiệu ứng animation thời tiết**: Mưa, mưa giông, nhiều mây, tuyết, sương mù và trời quang ban đêm phủ toàn màn hình; hiệu ứng rõ đậm, dễ nhận ra, chạy mượt trên điện thoại; tôn trọng cài đặt `prefers-reduced-motion` của trình duyệt.
+- **Địa điểm yêu thích**: Nhấn ☆ bên cạnh tên thành phố để lưu/bỏ lưu; danh sách yêu thích lưu vào `localStorage`, còn lại sau khi tải lại trang; không cho lưu trùng lặp; chọn nhanh thành phố yêu thích trên bản đồ.
+- **Dự báo theo giờ & 7 ngày**: Thẻ dự báo 24 giờ tới có thể bấm chọn, hiển thị chi tiết giờ đã chọn (nhiệt độ, trạng thái, cảm giác như, xác suất mưa, tốc độ gió, chỉ số UV); danh sách dự báo 7 ngày kèm thanh dải nhiệt độ trực quan và xác suất mưa.
+- **Tìm kiếm thành phố thông minh**: Gợi ý kết quả theo từ khóa (hỗ trợ bàn phím `↑`, `↓`, `Enter`, `Escape`), địa điểm yêu thích dạng chip và xử lý rõ ràng khi không tìm thấy địa điểm.
 - **Định vị theo yêu cầu**: Nút **Vị trí hiện tại** chỉ xin quyền định vị trình duyệt khi người dùng bấm nút; xử lý đầy đủ trường hợp bị từ chối quyền hoặc không hỗ trợ.
 - **Cập nhật & kiểm soát tần suất gọi API**: Hiển thị thời điểm cập nhật gần nhất, nút **Làm mới** thủ công và tự động làm mới mỗi 10 phút khi tab đang hiển thị.
 - **Đổi đơn vị °C / °F**: Chuyển đổi tức thì không cần gọi lại API và lưu lựa chọn vào `localStorage`.
@@ -38,16 +40,18 @@ weather-app/
 │   │   ├── layout.tsx                   # Root layout, metadata & font tiếng Việt
 │   │   └── page.tsx                     # Trang chính
 │   ├── components/
-│   │   ├── CurrentWeatherCard.tsx       # Thẻ thời tiết hiện tại & chỉ số chi tiết
+│   │   ├── CurrentWeatherCard.tsx       # Thẻ thời tiết hiện tại & chỉ số chi tiết + nút yêu thích
 │   │   ├── DailyForecast.tsx            # Thẻ dự báo 7 ngày
-│   │   ├── HourlyForecast.tsx           # Thẻ dự báo 24 giờ tới
-│   │   ├── SearchBar.tsx                # Ô tìm kiếm thành phố có gợi ý & phím tắt
+│   │   ├── HourlyForecast.tsx           # Thẻ dự báo 24 giờ tới (có thể bấm chọn giờ)
+│   │   ├── SearchBar.tsx                # Ô tìm kiếm thành phố có gợi ý & phím tắt + danh sách yêu thích
 │   │   ├── UnitToggle.tsx               # Nút chuyển đổi °C / °F
+│   │   ├── WeatherBackground.tsx        # Hiệu ứng animation thời tiết toàn màn hình
 │   │   ├── WeatherDashboard.tsx         # Điều phối trạng thái, định vị & tự động làm mới
 │   │   ├── WeatherIcon.tsx              # Bộ biểu tượng thời tiết SVG
 │   │   ├── WeatherMap.tsx               # Bản đồ thời tiết OpenStreetMap
 │   │   └── WeatherStates.tsx            # Trạng thái đang tải, lỗi, dữ liệu trống & cảnh báo
 │   ├── hooks/
+│   │   ├── useFavorites.ts              # Quản lý địa điểm yêu thích với localStorage
 │   │   └── useTemperatureUnit.ts        # Hook lưu đơn vị nhiệt độ với localStorage
 │   ├── lib/
 │   │   ├── constants.ts                 # Thành phố mặc định, chu kỳ tự làm mới, key lưu trữ
